@@ -1,0 +1,544 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Wifi, Shield, Phone, Landmark, UtensilsCrossed, MessageCircle, MapPin,
+  ArrowLeft, Copy, Check, Clock, CigaretteOff, PartyPopper, LogIn, LogOut,
+  Ambulance, Building2, Flame, Ship, BadgeHelp, Car,
+  Mountain, Church,
+  Mail, MessageSquare
+} from 'lucide-react';
+
+const translations = {
+  el: {
+    subtitle: 'Ο οδηγός διαμονής σας',
+    wifi: 'WiFi',
+    rules: 'Κανόνες Σπιτιού',
+    phones: 'Χρήσιμα Τηλέφωνα',
+    attractions: 'Αξιοθέατα',
+    dining: 'Έξοδος & Φαγητό',
+    contact: 'Επικοινωνία',
+    location: 'Τοποθεσία',
+    back: 'Πίσω',
+    wifiName: 'Όνομα WiFi',
+    wifiPassword: 'Κωδικός WiFi',
+    copied: 'Αντιγράφηκε!',
+    noSmoking: 'Απαγορεύεται το κάπνισμα',
+    quietHours: 'Ώρες ησυχίας',
+    noParties: 'Απαγορεύονται τα πάρτυ και οι εκδηλώσεις',
+    checkIn: 'Ώρα άφιξης',
+    checkOut: 'Ώρα αναχώρησης',
+    emergency: 'Έκτακτη Ανάγκη',
+    police: 'Αστυνομία',
+    fire: 'Πυροσβεστική',
+    ambulance: 'ΕΚΑΒ',
+    coastGuard: 'Λιμενικό',
+    touristPolice: 'Τουριστική Αστυνομία',
+    taxi: 'Ταξί',
+    diktaionCave: 'Σπήλαιο Δικταίον Άντρο',
+    kronioCave: 'Σπήλαιο Κρόνιο',
+    vidianiMonastery: 'Μοναστήρι Βιδιανής',
+    phoneContact: 'Τηλέφωνο',
+    emailContact: 'Email',
+    whatsappContact: 'WhatsApp',
+  },
+  en: {
+    subtitle: 'Your accommodation guide',
+    wifi: 'WiFi',
+    rules: 'House Rules',
+    phones: 'Useful Numbers',
+    attractions: 'Attractions',
+    dining: 'Dining & Going Out',
+    contact: 'Contact',
+    location: 'Location',
+    back: 'Back',
+    wifiName: 'WiFi Name',
+    wifiPassword: 'WiFi Password',
+    copied: 'Copied!',
+    noSmoking: 'No smoking',
+    quietHours: 'Quiet hours',
+    noParties: 'No parties or events allowed',
+    checkIn: 'Check-in time',
+    checkOut: 'Check-out time',
+    emergency: 'Emergency',
+    police: 'Police',
+    fire: 'Fire Department',
+    ambulance: 'Ambulance',
+    coastGuard: 'Coast Guard',
+    touristPolice: 'Tourist Police',
+    taxi: 'Taxi',
+    diktaionCave: 'Diktaion Cave (Zeus Cave)',
+    kronioCave: 'Kronion Cave',
+    vidianiMonastery: 'Vidiani Monastery',
+    phoneContact: 'Phone',
+    emailContact: 'Email',
+    whatsappContact: 'WhatsApp',
+  },
+  de: {
+    subtitle: 'Ihr Unterkunftsführer',
+    wifi: 'WLAN',
+    rules: 'Hausregeln',
+    phones: 'Nützliche Nummern',
+    attractions: 'Sehenswürdigkeiten',
+    dining: 'Essen & Ausgehen',
+    contact: 'Kontakt',
+    location: 'Standort',
+    back: 'Zurück',
+    wifiName: 'WLAN-Name',
+    wifiPassword: 'WLAN-Passwort',
+    copied: 'Kopiert!',
+    noSmoking: 'Rauchen verboten',
+    quietHours: 'Ruhezeiten',
+    noParties: 'Keine Partys oder Veranstaltungen',
+    checkIn: 'Check-in Zeit',
+    checkOut: 'Check-out Zeit',
+    emergency: 'Notfall',
+    police: 'Polizei',
+    fire: 'Feuerwehr',
+    ambulance: 'Krankenwagen',
+    coastGuard: 'Küstenwache',
+    touristPolice: 'Touristenpolizei',
+    taxi: 'Taxi',
+    diktaionCave: 'Diktäische Höhle (Zeus-Höhle)',
+    kronioCave: 'Kronion-Höhle',
+    vidianiMonastery: 'Vidiani-Kloster',
+    phoneContact: 'Telefon',
+    emailContact: 'E-Mail',
+    whatsappContact: 'WhatsApp',
+  },
+  fr: {
+    subtitle: 'Votre guide d\'hébergement',
+    wifi: 'WiFi',
+    rules: 'Règles de la Maison',
+    phones: 'Numéros Utiles',
+    attractions: 'Attractions',
+    dining: 'Restaurants & Sorties',
+    contact: 'Contact',
+    location: 'Emplacement',
+    back: 'Retour',
+    wifiName: 'Nom WiFi',
+    wifiPassword: 'Mot de passe WiFi',
+    copied: 'Copié!',
+    noSmoking: 'Non-fumeur',
+    quietHours: 'Heures de silence',
+    noParties: 'Pas de fêtes ni d\'événements',
+    checkIn: 'Heure d\'arrivée',
+    checkOut: 'Heure de départ',
+    emergency: 'Urgence',
+    police: 'Police',
+    fire: 'Pompiers',
+    ambulance: 'Ambulance',
+    coastGuard: 'Garde côtière',
+    touristPolice: 'Police touristique',
+    taxi: 'Taxi',
+    diktaionCave: 'Grotte de Diktaion (Grotte de Zeus)',
+    kronioCave: 'Grotte de Kronion',
+    vidianiMonastery: 'Monastère de Vidiani',
+    phoneContact: 'Téléphone',
+    emailContact: 'Email',
+    whatsappContact: 'WhatsApp',
+  },
+};
+
+const languages = [
+  { code: 'el', flag: '🇬🇷' },
+  { code: 'en', flag: '🇬🇧' },
+  { code: 'de', flag: '🇩🇪' },
+  { code: 'fr', flag: '🇫🇷' },
+];
+
+const menuItems = [
+  { id: 'wifi', icon: Wifi },
+  { id: 'rules', icon: Shield },
+  { id: 'phones', icon: Phone },
+  { id: 'attractions', icon: Landmark },
+  { id: 'dining', icon: UtensilsCrossed },
+  { id: 'contact', icon: MessageCircle },
+];
+
+const BackgroundImage = () => (
+  <div 
+    className="absolute inset-0 opacity-10"
+    style={{
+      backgroundImage: `url('https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/user_69764f0d7d92b34cd91185f7/6344b5747_305657935_508372587959094_742866528066659848_n.png')`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      filter: 'grayscale(30%)',
+    }}
+  />
+);
+
+const LanguageSwitcher = ({ selectedLanguage, setSelectedLanguage }) => (
+  <div className="flex justify-end gap-1">
+    {languages.map((lang) => (
+      <button
+        key={lang.code}
+        onClick={() => setSelectedLanguage(lang.code)}
+        className={`text-xl transition-all ${
+          selectedLanguage === lang.code 
+            ? 'scale-125 opacity-100' 
+            : 'opacity-40 hover:opacity-80 hover:scale-110'
+        }`}
+      >
+        {lang.flag}
+      </button>
+    ))}
+  </div>
+);
+
+const BackButton = ({ onClick, label }) => (
+  <button
+    onClick={onClick}
+    className="flex items-center gap-2 text-[#C9A227] hover:text-[#C9A227]/80 transition-colors mb-4"
+  >
+    <ArrowLeft className="w-5 h-5" />
+    <span className="text-sm">{label}</span>
+  </button>
+);
+
+const SectionWrapper = ({ children, onBack, backLabel }) => (
+  <motion.div
+    initial={{ opacity: 0, x: 20 }}
+    animate={{ opacity: 1, x: 0 }}
+    exit={{ opacity: 0, x: -20 }}
+    className="h-full flex flex-col"
+  >
+    <BackButton onClick={onBack} label={backLabel} />
+    <div className="flex-1 overflow-auto">
+      {children}
+    </div>
+  </motion.div>
+);
+
+// WiFi Section
+const WifiSection = ({ t, onBack }) => {
+  const [copied, setCopied] = useState(null);
+
+  const copyToClipboard = (text, type) => {
+    navigator.clipboard.writeText(text);
+    setCopied(type);
+    setTimeout(() => setCopied(null), 2000);
+  };
+
+  return (
+    <SectionWrapper onBack={onBack} backLabel={t.back}>
+      <div className="space-y-4">
+        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">{t.wifiName}</p>
+              <p className="text-white text-lg font-light">Όνομα WiFi</p>
+            </div>
+            <button 
+              onClick={() => copyToClipboard('Όνομα WiFi', 'name')}
+              className="p-2 rounded-lg bg-[#C9A227]/20 hover:bg-[#C9A227]/30 transition-colors"
+            >
+              {copied === 'name' ? <Check className="w-5 h-5 text-green-400" /> : <Copy className="w-5 h-5 text-[#C9A227]" />}
+            </button>
+          </div>
+        </div>
+        
+        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">{t.wifiPassword}</p>
+              <p className="text-white text-lg font-light">Κωδικός WiFi</p>
+            </div>
+            <button 
+              onClick={() => copyToClipboard('Κωδικός WiFi', 'pass')}
+              className="p-2 rounded-lg bg-[#C9A227]/20 hover:bg-[#C9A227]/30 transition-colors"
+            >
+              {copied === 'pass' ? <Check className="w-5 h-5 text-green-400" /> : <Copy className="w-5 h-5 text-[#C9A227]" />}
+            </button>
+          </div>
+        </div>
+        
+        {copied && (
+          <p className="text-center text-green-400 text-sm">{t.copied}</p>
+        )}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// Rules Section
+const RulesSection = ({ t, onBack }) => {
+  const rules = [
+    { icon: CigaretteOff, text: t.noSmoking },
+    { icon: Clock, text: t.quietHours, detail: '15:00 - 17:00 & 23:00 - 07:00' },
+    { icon: PartyPopper, text: t.noParties },
+    { icon: LogIn, text: t.checkIn, detail: '16:00+' },
+    { icon: LogOut, text: t.checkOut, detail: '11:00 - 12:00' },
+  ];
+
+  return (
+    <SectionWrapper onBack={onBack} backLabel={t.back}>
+      <div className="space-y-3">
+        {rules.map((rule, index) => {
+          const Icon = rule.icon;
+          return (
+            <div key={index} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex items-center gap-4">
+              <div className="p-2 rounded-full bg-[#8B2635]/30">
+                <Icon className="w-5 h-5 text-[#C9A227]" />
+              </div>
+              <div>
+                <p className="text-white font-light">{rule.text}</p>
+                {rule.detail && <p className="text-[#C9A227] text-sm">{rule.detail}</p>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// Phones Section
+const PhonesSection = ({ t, onBack }) => {
+  const phones = [
+    { icon: Ambulance, label: t.emergency, number: '112' },
+    { icon: Building2, label: t.police, number: '100' },
+    { icon: Flame, label: t.fire, number: '199' },
+    { icon: Ambulance, label: t.ambulance, number: '166' },
+    { icon: Ship, label: t.coastGuard, number: '108' },
+    { icon: BadgeHelp, label: t.touristPolice, number: '171' },
+    { icon: Car, label: t.taxi, number: '+30 28440 22900' },
+  ];
+
+  return (
+    <SectionWrapper onBack={onBack} backLabel={t.back}>
+      <div className="space-y-2">
+        {phones.map((phone, index) => {
+          const Icon = phone.icon;
+          return (
+            <a 
+              key={index}
+              href={`tel:${phone.number.replace(/\s/g, '')}`}
+              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex items-center justify-between hover:bg-white/10 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-full bg-[#8B2635]/30">
+                  <Icon className="w-4 h-4 text-[#C9A227]" />
+                </div>
+                <span className="text-white font-light">{phone.label}</span>
+              </div>
+              <span className="text-[#C9A227] font-medium">{phone.number}</span>
+            </a>
+          );
+        })}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// Attractions Section
+const AttractionsSection = ({ t, onBack }) => {
+  const attractions = [
+    { icon: Mountain, label: t.diktaionCave, url: 'https://maps.app.goo.gl/v9Xf5sPM9bwQ7AeFA' },
+    { icon: Mountain, label: t.kronioCave, url: 'https://maps.app.goo.gl/5JfDoN87rP6cTcqf7' },
+    { icon: Church, label: t.vidianiMonastery, url: 'https://maps.app.goo.gl/mGNLUxdBSNtdqKxQA' },
+  ];
+
+  return (
+    <SectionWrapper onBack={onBack} backLabel={t.back}>
+      <div className="space-y-3">
+        {attractions.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <a
+              key={index}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex items-center gap-4 hover:bg-white/10 transition-colors"
+            >
+              <div className="p-2 rounded-full bg-[#8B2635]/30">
+                <Icon className="w-5 h-5 text-[#C9A227]" />
+              </div>
+              <div className="flex-1">
+                <p className="text-white font-light">{item.label}</p>
+              </div>
+              <MapPin className="w-5 h-5 text-[#C9A227]" />
+            </a>
+          );
+        })}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// Contact Section
+const ContactSection = ({ t, onBack }) => {
+  const contacts = [
+    { 
+      icon: MessageSquare, 
+      label: t.whatsappContact, 
+      value: '+30 6977248456',
+      href: 'https://wa.me/306977248456'
+    },
+    { 
+      icon: Phone, 
+      label: t.phoneContact, 
+      value: '+30 6977248456',
+      href: 'tel:+306977248456'
+    },
+    { 
+      icon: Mail, 
+      label: t.emailContact, 
+      value: 'info@vasilikata.gr',
+      href: 'mailto:info@vasilikata.gr'
+    },
+  ];
+
+  return (
+    <SectionWrapper onBack={onBack} backLabel={t.back}>
+      <div className="space-y-3">
+        {contacts.map((contact, index) => {
+          const Icon = contact.icon;
+          return (
+            <a
+              key={index}
+              href={contact.href}
+              target={contact.href.startsWith('https') ? '_blank' : undefined}
+              rel={contact.href.startsWith('https') ? 'noopener noreferrer' : undefined}
+              className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 flex items-center gap-4 hover:bg-white/10 transition-colors"
+            >
+              <div className="p-2 rounded-full bg-[#8B2635]/30">
+                <Icon className="w-5 h-5 text-[#C9A227]" />
+              </div>
+              <div>
+                <p className="text-gray-400 text-xs uppercase tracking-wider">{contact.label}</p>
+                <p className="text-white font-light">{contact.value}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </SectionWrapper>
+  );
+};
+
+// Dining Section (placeholder)
+const DiningSection = ({ t, onBack }) => (
+  <SectionWrapper onBack={onBack} backLabel={t.back}>
+    <div className="text-center text-gray-400 py-8">
+      <UtensilsCrossed className="w-12 h-12 mx-auto mb-4 text-[#C9A227]/50" />
+      <p>Coming soon...</p>
+    </div>
+  </SectionWrapper>
+);
+
+export default function HomePage() {
+  const [selectedLanguage, setSelectedLanguage] = useState('el');
+  const [activeSection, setActiveSection] = useState(null);
+  
+  const t = translations[selectedLanguage];
+
+  const handleLocationClick = () => {
+    window.open('https://maps.app.goo.gl/Q8nmoBFSuQMaMLaMA', '_blank');
+  };
+
+  const renderSection = () => {
+    const props = { t, onBack: () => setActiveSection(null) };
+    switch (activeSection) {
+      case 'wifi': return <WifiSection {...props} />;
+      case 'rules': return <RulesSection {...props} />;
+      case 'phones': return <PhonesSection {...props} />;
+      case 'attractions': return <AttractionsSection {...props} />;
+      case 'contact': return <ContactSection {...props} />;
+      case 'dining': return <DiningSection {...props} />;
+      default: return null;
+    }
+  };
+
+  return (
+    <div 
+      className="h-screen overflow-hidden relative"
+      style={{ backgroundColor: '#1a1a2e' }}
+    >
+      <BackgroundImage />
+
+      <div className="relative z-10 h-full flex flex-col p-4">
+        {/* Language Switcher */}
+        <LanguageSwitcher 
+          selectedLanguage={selectedLanguage} 
+          setSelectedLanguage={setSelectedLanguage} 
+        />
+
+        <AnimatePresence mode="wait">
+          {activeSection ? (
+            <motion.div
+              key="section"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex-1 mt-4"
+            >
+              {renderSection()}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="flex-1 flex flex-col"
+            >
+              {/* Header */}
+              <div className="text-center py-3">
+                <h1 className="text-2xl md:text-3xl font-light tracking-wider text-white">
+                  VASILIKATA
+                </h1>
+                <div className="w-16 h-0.5 bg-gradient-to-r from-transparent via-[#C9A227] to-transparent mx-auto my-2" />
+                <h2 className="text-lg md:text-xl font-light text-[#C9A227]">
+                  Papadiano
+                </h2>
+              </div>
+
+              {/* Location Button - Under name */}
+              <button
+                onClick={handleLocationClick}
+                className="mx-auto flex items-center gap-2 px-4 py-2 bg-[#8B2635]/30 backdrop-blur-sm border border-[#8B2635]/50 rounded-full hover:bg-[#8B2635]/50 transition-all duration-300 mb-4"
+              >
+                <MapPin className="w-4 h-4 text-[#C9A227]" />
+                <span className="text-white/90 text-sm font-light">
+                  {t.location}
+                </span>
+              </button>
+
+              {/* Menu Grid */}
+              <div className="flex-1 grid grid-cols-2 gap-3 max-w-md mx-auto w-full content-center">
+                {menuItems.map((item, index) => {
+                  const Icon = item.icon;
+                  return (
+                    <motion.button
+                      key={item.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      onClick={() => setActiveSection(item.id)}
+                      className="flex flex-col items-center justify-center gap-2 p-4 bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl hover:bg-white/10 hover:border-[#C9A227]/50 transition-all duration-300 group"
+                    >
+                      <div className="p-2.5 rounded-full bg-[#8B2635]/30 group-hover:bg-[#8B2635]/50 transition-colors">
+                        <Icon className="w-6 h-6 text-[#C9A227]" />
+                      </div>
+                      <span className="text-white/90 text-xs font-light text-center group-hover:text-[#C9A227] transition-colors">
+                        {t[item.id]}
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+
+              {/* Footer */}
+              <div className="text-center py-2">
+                <p className="text-gray-600 text-xs tracking-widest">
+                  VASILIKATA GUESTHOUSES
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
